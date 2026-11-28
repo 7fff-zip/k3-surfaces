@@ -16,6 +16,7 @@ For a fixed surface over Q(T), start GP in the directory listed below and run it
 | 808 | — | `808/QT/` | `read("808.9-sections-model-01.gp")` | 52 |
 | 808 | — | `808/QT/` | `read("808.9-sections-model-02.gp")` | 54 |
 | 1008 | — | `1008/QT/` | `read("1008.gp")` | 17 |
+| 1032 | — | `1032/QT/` | `read("1032.gp")` | 17 |
 | 1152 | `[4, 4]` | `1152/QT/` | `read("1152.17-u4-v4.gp")` | 17 |
 | 1152 | `[4, -7]` | `1152/QT/` | `read("1152.17-u4-vm7.gp")` | 17 |
 

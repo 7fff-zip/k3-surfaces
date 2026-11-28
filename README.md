@@ -32,6 +32,8 @@ Discriminant 1032 also has an incidence model. Run `read("1032.incidence.gp")` i
 
 In the X8 family and the X1152 models, `A` and `B` give the short equation. Their coefficient vectors `A_coefficients(...)` and `B_coefficients(...)` list powers of $T$ from 8 and 12 down to zero, including leading zeros. For a family, the arguments of the coefficient functions follow `parameter_coordinates`.
 
+Long Weierstrass models expose their five native coefficient rows through `weierstrass_coefficients(...)`, in PARI order with degree bounds 2, 4, 6, 8, 12. Use `surface(...)` with the saved sections. The short form $Y^2=X^3+A X+B$ uses $X=x+(a_1^2+4a_2)/12$ and $Y=y+(a_1x+a_3)/2$.
+
 ## The 1152 family over Q(C)(T)
 
 The equation is $y^2=x^3+A(T,u,v)x+B(T,u,v)$. The functions `A_coefficients(u,v)` and `B_coefficients(u,v)` give the exact coefficients in descending powers of $T$, from degree 8 and 12 respectively down to the constant term. Each entry is a rational function on the affine curve $C$ given by

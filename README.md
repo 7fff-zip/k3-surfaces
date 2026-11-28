@@ -12,6 +12,7 @@ For a fixed surface over Q(T), start GP in the directory listed below and run it
 | 440 | — | `440/QT/` | `read("440.gp")` | 10 |
 | 440 | — | `440/QT/` | `read("440.13.gp")` | 13 |
 | 552 | — | `552/QT/` | `read("552.gp")` | 10 |
+| 552 | — | `552/QT/` | `read("552.14.gp")` | 14 |
 | 588 | — | `588/QT/` | `read("588.gp")` | 10 |
 | 808 | — | `808/QT/` | `read("808.gp")` | 10 |
 | 808 | — | `808/QT/` | `read("808.9-sections-model-01.gp")` | 52 |
@@ -45,7 +46,8 @@ The comparison uses rational Mordell–Weil rank and allows the elliptic fibrati
 | X27, default / CM base change / Schütt | 2 / 1 / 1 | 4 | No for all three. The rank-4 witness uses Schütt’s rational model of discriminant −27. |
 | X440, original fibration | 9 | 13 | No. [Rank-13 equation](440/QT/440.13.surface.gp) |
 | X440, rank-13 fibration | 13 | 13 | Maximality among all fibrations is undetermined here. |
-| X552 | 9 | 14 | No |
+| X552, original fibration | 9 | 14 | No. [Rank-14 equation](552/QT/552.14.surface.gp) |
+| X552, rank-14 fibration | 14 | 14 | Maximality among all fibrations is undetermined here. |
 | X588 | 9 | 14 | No |
 | X808, all three equations | 9 | 15 on each | No |
 | Rank-17 entries on X1008, X1020, X1032, X1092 and X1152, including X1152 #4239 and #3900 | 17 | 17 | Yes. Their Picard number is 19, so every fibration has rank at most $19-2=17$. |
@@ -75,8 +77,9 @@ The default X27 model is the only catalogue entry whose saved sections fall shor
 | X27 default | 1 | **2** | 4 |
 | X27 CM base change | 1 | 1 | 2 |
 | X27 Schütt model with 3-torsion | 1 | 1 | 1 |
-| X440 original, X552, X588 and all three X808 models | 9 | 9 | 9 |
+| Original X440, X552, X588 and the three rank-9 X808 models | 9 | 9 | 9 |
 | X440 rank-13 fibration | 13 | 13 | 13 |
+| X552 rank-14 fibration | 14 | 14 | 14 |
 | X1008 fixed | 17 | 17 | 17 |
 | X1020 family and its three saved points with $u\ne-18$ | 17 | 17 | 17 |
 | X1020 at $(-18,0)$ | 11 | 11 | 11 |
@@ -119,6 +122,16 @@ At fixed $T$ the two residual intersections of the line with the old cubic give 
 The four $I_2$ fibers lie at $T=0,12,13/14,\infty$. The remaining sixteen geometric singular fibers are $I_1$. This gives eight roots of type $4A_1$. The earlier lattice certificate finds a distinct rank-13 fibration with ten roots. [Lattice certificate](verify-fibrations.gp)
 
 Shioda–Tate gives geometric rank $19-2-4=13$. The thirteen rational sections have height determinant $55/2$. A nonzero torsion section would need local height corrections totaling at least $4$, whereas the four $I_2$ fibers contribute at most $2$. With trivial torsion, the section lattice and fiber components give absolute determinant $2^4(55/2)=440=|\operatorname{disc}\mathrm{NS}|$. Thus the displayed sections form a full basis over both $\mathbb Q(T)$ and $\overline{\mathbb Q}(T)$.
+
+### Further explicit changes of fibration over $\mathbb Q(T)$
+
+Each equation has the form $y^2+(a_1x+a_3)y=x(x+n)(x+h)$. Load its GP file from the corresponding `QT/` directory and call `sections()` for a full basis. The pencil parameters give a signed sum of the original sections and the rational change of variables to the new equation. The verifier checks these maps in both directions on the common quartic. [Quartic maps](two-neighbor.gp) · [Verifier](verify-ranks.gp)
+
+| Surface | Equation and sections | $I_2$ fibers | $I_1$ fibers | Height determinant |
+| --- | --- | --- | ---: | ---: |
+| X552 | [Equation](552/QT/552.14.surface.gp) · [Basis](552/QT/552.14.sections.gp) · [Pencil](552/QT/552.14.pencil.gp) | $0,26,\infty$ | 18 | $69$ |
+
+For each row, the $R$ fibers of type $I_2$ account for all reducible fibers. Shioda–Tate gives rank $19-2-R$. The local height corrections total at most $R/2<4$, so torsion is trivial. Multiplying the displayed height determinant by $2^R$ recovers the full NS discriminant, proving that the rational sections have index one.
 
 ## The 1152 family over Q(C)(T)
 

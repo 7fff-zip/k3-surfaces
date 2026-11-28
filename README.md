@@ -30,7 +30,7 @@ Discriminant 1032 also has an incidence model. Run `read("1032.incidence.gp")` i
 | `*.sections.gp` | `sections(...)` returns the saved affine points `[x,y]` in the same coordinates. Where provided, `independent_section_count` records the number of independent sections. |
 | `*.curve.gp` | `parameter_points` lists saved rational points on the coefficient curve defined by `parameter_relation(u,v) = 0`. |
 
-In the X8 family and the X1152 models, `A` and `B` give the short equation. Their coefficient vectors `A_coefficients(...)` and `B_coefficients(...)` list powers of $T$ from 8 and 12 down to zero, including leading zeros. For a family, the arguments of the coefficient functions follow `parameter_coordinates`.
+For every model, `A` and `B` give the short equation. Their coefficient vectors `A_coefficients(...)` and `B_coefficients(...)` list powers of $T$ from 8 and 12 down to zero, including leading zeros. For a family, the arguments of the coefficient functions follow `parameter_coordinates`.
 
 Long Weierstrass models expose their five native coefficient rows through `weierstrass_coefficients(...)`, in PARI order with degree bounds 2, 4, 6, 8, 12. Use `surface(...)` with the saved sections. The short form $Y^2=X^3+A X+B$ uses $X=x+(a_1^2+4a_2)/12$ and $Y=y+(a_1x+a_3)/2$.
 

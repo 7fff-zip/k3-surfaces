@@ -10,6 +10,7 @@ For a fixed surface over Q(T), start GP in the directory listed below and run it
 | 27 | — | `27/QT/` | `read("27.1-section-cm03-27-base-change-1.gp")` | 1 |
 | 27 | — | `27/QT/` | `read("27.1-section-schuett-torsion-3.gp")` | 2 |
 | 440 | — | `440/QT/` | `read("440.gp")` | 10 |
+| 440 | — | `440/QT/` | `read("440.13.gp")` | 13 |
 | 552 | — | `552/QT/` | `read("552.gp")` | 10 |
 | 588 | — | `588/QT/` | `read("588.gp")` | 10 |
 | 808 | — | `808/QT/` | `read("808.gp")` | 10 |
@@ -20,7 +21,7 @@ For a fixed surface over Q(T), start GP in the directory listed below and run it
 | 1152 | `[4, 4]` | `1152/QT/` | `read("1152.17-u4-v4.gp")` | 17 |
 | 1152 | `[4, -7]` | `1152/QT/` | `read("1152.17-u4-vm7.gp")` | 17 |
 
-The models for discriminants 27, 440, 552, 588, and 808 use the names and coordinates from the `weierstrass-surfaces` catalogue.
+The original models for discriminants 27, 440, 552, 588, and 808 use the names and coordinates from the `weierstrass-surfaces` catalogue.
 
 Discriminant 1032 also has an incidence model. Run `read("1032.incidence.gp")` in `1032/QCT/` and set `P = parameter_points[1]`. The entries of `call(parameter_relation, P)` all vanish. The calls `call(surface, concat(['T], P))` and `call(sections, concat(['T], P))` recover the fixed model and its 17 sections.
 
@@ -42,7 +43,8 @@ The comparison uses rational Mordell–Weil rank and allows the elliptic fibrati
 | --- | ---: | ---: | --- |
 | X8, generic and all three saved points | 1 | 2 | No. The maximum on this NS lattice is 2. |
 | X27, default / CM base change / Schütt | 2 / 1 / 1 | 4 | No for all three. The rank-4 witness uses Schütt’s rational model of discriminant −27. |
-| X440 | 9 | 13 | No |
+| X440, original fibration | 9 | 13 | No. [Rank-13 equation](440/QT/440.13.surface.gp) |
+| X440, rank-13 fibration | 13 | 13 | Maximality among all fibrations is undetermined here. |
 | X552 | 9 | 14 | No |
 | X588 | 9 | 14 | No |
 | X808, all three equations | 9 | 15 on each | No |
@@ -73,7 +75,8 @@ The default X27 model is the only catalogue entry whose saved sections fall shor
 | X27 default | 1 | **2** | 4 |
 | X27 CM base change | 1 | 1 | 2 |
 | X27 Schütt model with 3-torsion | 1 | 1 | 1 |
-| X440, X552, X588 and all three X808 models | 9 | 9 | 9 |
+| X440 original, X552, X588 and all three X808 models | 9 | 9 | 9 |
+| X440 rank-13 fibration | 13 | 13 | 13 |
 | X1008 fixed | 17 | 17 | 17 |
 | X1020 family and its three saved points with $u\ne-18$ | 17 | 17 | 17 |
 | X1020 at $(-18,0)$ | 11 | 11 | 11 |
@@ -99,6 +102,23 @@ For the Picard-number-19 entries the verifier compares two good reductions. For 
 Each generic family has a smooth coefficient specialization of geometric Picard number 19, which bounds its generic Picard number from above. The marked sections give the matching lower bound together with the trivial lattice. X8 has $I_7$ and $I_{11}$ already over the generic coefficient field. The X1032 incidence component contains the fixed rank-17 model at its distinguished point.
 
 The three neighbor fibrations on X1152 at $(4,4)$ have exact rational and geometric ranks **17** (#4239), **17** (#3900) and **16** (#6782). The original 17 rational sections, fiber and zero section span the geometric Néron–Severi group over $\mathbb Q$, so Galois acts trivially for all three fibrations. The first two have 24 irreducible nodal fibers. The last has one $I_2$ and 22 nodal fibers. The rank-32 database records specialize the new base parameter once more. [Neighbor equations](curves/neighbors/1152-data.gp) · [Changes of fibration](curves/README.md#rank-32-on-x1152-by-changing-the-fibration)
+
+### A rank-13 equation on X440 over $\mathbb Q(T)$
+
+Run `read("440.13.gp")` in `440/QT/`. The equation has the form $y^2+(a_1x+a_3)y=x(x+n)(x+h)$. The first two basis sections are $(0,0)$ and $(-n,0)$. All thirteen have polynomial coordinates in $T$. [Factored equation](440/QT/440.13.surface.gp) · [Mordell–Weil basis](440/QT/440.13.sections.gp)
+
+To recover the new base from the original equation, write $t$ for the old base and complete the square in $y$. In the order of the original saved sections, put $P=S_1-S_2-S_3-S_6+S_8$. Write $P=(X/k^2,Y/k^3)$ with $k=t^2-179t/572-225/208$, and let $c$ be the polynomial remainder of $-Y/X$ modulo $k^2$. The slope of the line through $-P$ gives the new parameter
+
+$$
+z=\frac{y+P_y}{x-P_x},\qquad
+T=\frac{5}{3432}\left(\frac{kz-c}{k^2}+\frac{13093}{110}\right).
+$$
+
+At fixed $T$ the two residual intersections of the line with the old cubic give a double cover $w^2=f(t,T)$ of the $t$-line. The polynomial $f$ is quartic in $t$. Above $t=3/4$ the point with $w=-355212T^2-1182753T/2+781638$ supplies the zero section. The verifier checks both changes of coordinates and their inverses at the generic point of this quartic. [Birational maps](440/QT/440.13.pencil.gp) · [Verifier](verify-ranks.gp)
+
+The four $I_2$ fibers lie at $T=0,12,13/14,\infty$. The remaining sixteen geometric singular fibers are $I_1$. This gives eight roots of type $4A_1$. The earlier lattice certificate finds a distinct rank-13 fibration with ten roots. [Lattice certificate](verify-fibrations.gp)
+
+Shioda–Tate gives geometric rank $19-2-4=13$. The thirteen rational sections have height determinant $55/2$. A nonzero torsion section would need local height corrections totaling at least $4$, whereas the four $I_2$ fibers contribute at most $2$. With trivial torsion, the section lattice and fiber components give absolute determinant $2^4(55/2)=440=|\operatorname{disc}\mathrm{NS}|$. Thus the displayed sections form a full basis over both $\mathbb Q(T)$ and $\overline{\mathbb Q}(T)$.
 
 ## The 1152 family over Q(C)(T)
 

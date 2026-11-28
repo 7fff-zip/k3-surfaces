@@ -145,9 +145,37 @@ check_x8() = {
     print(stem," point ",i,"  rank 1  Picard 19  primes ",primes[i],"  squareclasses ",c))
 };
 
+check_x440_rank13() = {
+  read("440/QT/440.13.pencil.gp");
+  my(T = 'T, t = varhigher("t440",T), v = varhigher("w440",t));
+  load_model("440/QT/440");
+  my(source = surface(t), pencil = x440_pencil(t,T,source,sections(t)));
+  \\ Work at the generic point of w^2=f(t,T), with both bases indeterminate.
+  my(w = Mod(v,v^2-pencil[1]), P = x440_quartic_to_original(w,pencil,source));
+  if(!ellisoncurve(ellinit(source),P) || x440_original_to_quartic(P,T,pencil,source) != [T,w],
+     error("X440 original birational map"));
+
+  load_model("440/QT/440.13");
+  my(target = surface(T), E = ellinit(target), S = sections(T));
+  my(coeff = x440_quartic_coefficients(t,T,pencil[1]));
+  P = x440_quartic_to_rank13(t,w,coeff,target);
+  if(!ellisoncurve(E,P) || x440_rank13_to_quartic(P,coeff,target) != [t,w],
+     error("X440 rank-13 birational map"));
+
+  my(repeated = T*(T-12)*(14*T-13), residual = E.disc/repeated^2);
+  if(type(residual) != "t_POL" || poldegree(residual) != 16 ||
+     poldegree(gcd(residual,repeated)) > 0 || poldegree(gcd(residual,deriv(residual))) > 0 ||
+     root_rank(E) != 4,
+     error("X440 rank-13 fiber configuration"));
+  my(G = height_matrix(E,S,node_corrections(E)));
+  if(#S != 13 || matdet(G) != 55/2, error("X440 rank-13 basis determinant"));
+  certify("440/QT/440.13",E,13,[103,229])
+};
+
 run_audit() = {
   check_x8(); check_x27();
   check_model("440/QT/440",[[103,229]]);
+  check_x440_rank13();
   check_model("552/QT/552",[[127,137]]);
   check_model("588/QT/588",[[107,109]]);
   for(i = 1, 3,

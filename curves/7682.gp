@@ -52,7 +52,7 @@ iferr(read("curves/fixed-fiber.gp"), err, read("fixed-fiber.gp"), errname(err) =
 to_database(Q) = ellchangepoint(ellisogenyapply(fiber_isogeny()[2], Q), change);
 
 check() = {
-  load_parent();
+  check_parent_sections();
   check_isogenous_fiber();
   check_rank();
 };

@@ -51,7 +51,7 @@ to_database(Q) = ellchangepoint(Q, change);
 from_database(P) = ellchangepointinv(P, change);
 
 check() = {
-  load_parent();
+  check_parent_sections();
   check_direct_fiber();
   check_rank();
 };

@@ -4,6 +4,7 @@
 curve_id = 751;
 rank_lower_bound = 31;
 surface_label = "1008/QT";
+surface_stem = Str(surface_label, "/1008");
 coefficient_point = [];  \\ Fixed surface over Q(T).
 t_value = 370273/90650;
 
@@ -12,7 +13,8 @@ database_t = 370273/90650;
 repository_t(s) = s;
 
 read_repo(path) = iferr(read(path), err, read(Str("../", path)), errname(err) == "e_FILE");
-read_repo("1008/QT/1008.surface.gp");
+read_repo(Str(surface_stem, ".surface.gp"));
+read_repo(Str(surface_stem, ".sections.gp"));
 
 fiber() = ellinit(surface(t_value));
 curve() = {
@@ -75,6 +77,9 @@ check() = {
   my(e = fiber(), db = curve(), p = points(), q);
   if(repository_t(database_t) != t_value,
     error("base coordinate mismatch"));
+  my(saved = sections(t_value));
+  for(i = 1, #saved,
+    if(!ellisoncurve(e, saved[i]), error("invalid specialized parent section ", i)));
   if(ellchangecurve(e, change)[1..5] != db[1..5],
     error("fiber does not transform to the database equation"));
   for(i = 1, #p,

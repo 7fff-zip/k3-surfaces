@@ -1,3 +1,4 @@
+parameter_coordinates = ["u", "v"];
 \\ The genus-2 parameter u is denoted l in the source data.
 \\ The generic K3 has geometric Picard number 19 and NS discriminant 1032.
 \\ Reductions at 163 and 167 certify Picard number 19 at parameter_points[1].

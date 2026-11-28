@@ -7,6 +7,13 @@ load_parent() = {
   read_repo(Str(surface_stem, ".sections.gp"));
 };
 
+check_parent_sections() = {
+  load_parent();
+  my(e = ellinit(surface('T)), saved = sections('T));
+  for(i = 1, #saved,
+    if(!ellisoncurve(e, saved[i]), error("invalid section ", i, " on ", surface_stem)));
+};
+
 check_direct_fiber() = {
   my(e = fiber(), db = curve(), witnesses = points());
   if(ellchangecurve(e, change)[1..5] != db[1..5],

@@ -145,37 +145,39 @@ check_x8() = {
     print(stem," point ",i,"  rank 1  Picard 19  primes ",primes[i],"  squareclasses ",c))
 };
 
-check_x440_rank13() = {
-  read("440/QT/440.13.pencil.gp");
-  my(T = 'T, t = varhigher("t440",T), v = varhigher("w440",t));
-  load_model("440/QT/440");
-  my(source = surface(t), pencil = x440_pencil(t,T,source,sections(t)));
-  \\ Work at the generic point of w^2=f(t,T), with both bases indeterminate.
-  my(w = Mod(v,v^2-pencil[1]), P = x440_quartic_to_original(w,pencil,source));
-  if(!ellisoncurve(ellinit(source),P) || x440_original_to_quartic(P,T,pencil,source) != [T,w],
-     error("X440 original birational map"));
+check_neighbor_model(source_stem, stem, disc, rank, finite_nodes, primes) = {
+  read(Str(stem,".pencil.gp"));
+  my(T = 'T, t = varhigher("old_base",T), v = varhigher("quartic_w",t));
+  my(params = pencil_parameters(T), [weights,offset,slope,t0,q,u] = params);
+  load_model(source_stem);
+  my(source = surface(t), pencil = neighbor_pencil(t,T,source,sections(t),params));
+  \\ Test both maps in the function field, with both bases indeterminate.
+  my(w = Mod(v,v^2-pencil[1]), P = neighbor_to_original(w,pencil,source));
+  if(!ellisoncurve(ellinit(source),P) || neighbor_from_original(P,T,pencil,source,slope) != [T,w],
+     error("original birational map for ",stem));
 
-  load_model("440/QT/440.13");
+  load_model(stem);
   my(target = surface(T), E = ellinit(target), S = sections(T));
-  my(coeff = x440_quartic_coefficients(t,T,pencil[1]));
-  P = x440_quartic_to_rank13(t,w,coeff,target);
-  if(!ellisoncurve(E,P) || x440_rank13_to_quartic(P,coeff,target) != [t,w],
-     error("X440 rank-13 birational map"));
+  my(coeff = neighbor_quartic_coefficients(t,pencil[1],t0,q));
+  P = neighbor_to_weierstrass(t,w,coeff,target,t0,u);
+  if(!ellisoncurve(E,P) || neighbor_from_weierstrass(P,coeff,target,t0,u) != [t,w],
+     error("new birational map for ",stem));
 
-  my(repeated = T*(T-12)*(14*T-13), residual = E.disc/repeated^2);
-  if(type(residual) != "t_POL" || poldegree(residual) != 16 ||
+  \\ Each specified finite fiber and infinity is I2; the other zeros are simple.
+  my(R = #finite_nodes+1, repeated = prod(i=1,#finite_nodes,T-finite_nodes[i]));
+  my(residual = E.disc/repeated^2);
+  if(type(residual) != "t_POL" || poldegree(residual) != 24-2*R ||
      poldegree(gcd(residual,repeated)) > 0 || poldegree(gcd(residual,deriv(residual))) > 0 ||
-     root_rank(E) != 4,
-     error("X440 rank-13 fiber configuration"));
+     root_rank(E) != R || 17-R != rank, error("fiber configuration for ",stem));
   my(G = height_matrix(E,S,node_corrections(E)));
-  if(#S != 13 || matdet(G) != 55/2, error("X440 rank-13 basis determinant"));
-  certify("440/QT/440.13",E,13,[103,229])
+  if(#S != rank || 2^R*matdet(G) != disc, error("basis determinant for ",stem));
+  certify(stem,E,rank,primes)
 };
 
 run_audit() = {
   check_x8(); check_x27();
   check_model("440/QT/440",[[103,229]]);
-  check_x440_rank13();
+  check_neighbor_model("440/QT/440","440/QT/440.13",440,13,[0,12,13/14],[103,229]);
   check_model("552/QT/552",[[127,137]]);
   check_model("588/QT/588",[[107,109]]);
   for(i = 1, 3,
@@ -196,5 +198,6 @@ run_audit() = {
     print("X1152 neighbor #",[4239,3900,6782][i],"  rank ",19-2-root_rank(E)));
   check_fibration_comparison()
 };
+read("two-neighbor.gp");
 read("verify-fibrations.gp");
 iferr(run_audit(), err, print(err); quit(1));

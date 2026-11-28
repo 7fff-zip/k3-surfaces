@@ -22,6 +22,8 @@ For a fixed surface over Q(T), start GP in the directory listed below and run it
 
 The models for discriminants 27, 440, 552, 588, and 808 use the names and coordinates from the `weierstrass-surfaces` catalogue.
 
+Discriminant 1032 also has an incidence model. Run `read("1032.incidence.gp")` in `1032/QCT/` and set `P = parameter_points[1]`. The entries of `call(parameter_relation, P)` all vanish. The calls `call(surface, concat(['T], P))` and `call(sections, concat(['T], P))` recover the fixed model and its 17 sections.
+
 | File | Contents |
 | --- | --- |
 | `*.surface.gp` | `surface(...)` returns `[a1,a2,a3,a4,a6]` for `y² + a1·x·y + a3·y = x³ + a2·x² + a4·x + a6`. |

@@ -1,6 +1,6 @@
 # K3 surfaces in PARI/GP
 
-Start GP in `1020/QCT/`, `1092/QCT/`, or `1152/QCT/` and load the matching `1020.gp`, `1092.gp`, or `1152.gp`.
+For a family over Q(C)(T), start GP in its `QCT/` directory and load the file named for the discriminant. For example, run `read("1032.gp")` in `1032/QCT/` to load the genus-2 family.
 
 For a fixed surface over Q(T), start GP in the directory listed below and run its load command. Use `surface()` for the coefficients and `sections()` for the saved sections.
 

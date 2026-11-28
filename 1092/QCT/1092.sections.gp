@@ -1,3 +1,6 @@
+\\ The height pairing at (9/2,0) has rank 17 and determinant 1092.
+independent_section_count = 17;
+
 sections(T = 'T, u = 'u, v = 'v) =
 {
   [

@@ -187,6 +187,13 @@ run_audit() = {
   for(i = 1, 3,
     my(model = ["808","808.9-sections-model-01","808.9-sections-model-02"][i]);
     check_model(Str("808/QT/",model),[[163,191]]));
+  check_neighbor_model("808/QT/808","808/QT/808.14",808,14,[0,8/19],[163,191]);
+  check_neighbor_model("808/QT/808.14","808/QT/808.15",808,15,[0],[163,191]);
+  check_neighbor_model("808/QT/808.14","808/QT/808.16",808,16,[],[163,191]);
+  for(i = 1, 2,
+    my(suffix = Str("-model-0",i), mid = Str("808/QT/808.14",suffix));
+    check_neighbor_model(Str("808/QT/808.9-sections",suffix),mid,808,14,[0,[42/29,67/32][i]],[163,191]);
+    check_neighbor_model(mid,Str("808/QT/808.15",suffix),808,15,[0],[[163,191],[137,191]][i]));
   check_model("1008/QT/1008",[[137,151]]);
   check_model("1020/QCT/1020",[[139,157],[131,139],[],[131,139]],1);
   check_model("1032/QT/1032",[[167,181]]);

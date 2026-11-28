@@ -110,7 +110,7 @@ An index-two enlargement is the only possible proper enlargement of the rank-19 
 
 ## Rank 32 on X1152 by changing the fibration
 
-All three records start from the repository equation `surface(T,4,4)`. Specializing the coefficient curve at `(4,4)` fixes the K3 surface. On this surface a new rational function of `(T,x,y)` gives a different elliptic fibration. Its published base parameter is denoted by `t_value` in the curve file. The original `T` varies along the record curve.
+All three records load the fixed X1152 model at `coefficient_point = [4,4]` on the quartic $C$. Its equation is $y^2=x^3+A(T)x+B(T)$, and `sections('T)` gives its 17 marked sections. Each record then changes the elliptic fibration. Its `t_value` selects a fiber of the final fibration, while the original $T$ varies along that fiber. [Fixed model](../1152/QT/1152.17-u4-v4.gp) · [Equation of $C$](../1152/QCT/1152.curve.gp)
 
 | ICARM curve | Fibrations visited after the original | Final base parameter |
 | --- | --- | ---: |
@@ -126,10 +126,11 @@ s = (z*k*y - c1*x + d1)/(k*y - c0*x + d0).
 
 If `b` denotes the published #4239 parameter, then `s = (4098*b − 5568)/(8795*b − 4750)`. Consequently #4239 is the curve cut out by `s = 6886495488/13475653655` on the original surface in reduced coordinates. The first two functions in the [map implementation](neighbors/1152.gp) give the conversion between reduced and repository coordinates. The [pencil data](neighbors/1152-data.gp) give the exact section polynomials and the parameter changes for all three steps.
 
-From the repository root, start GP with `gp -q -s 64M`. The larger stack accommodates the parent 1152 equation. Paste the following to display the original coordinates of a database point and verify the return map.
+From the repository root, start `gp -q` to inspect the parent and follow a database point back to it.
 
 ```gp
 read("curves/6782.gp");
+[poldegree(A('T)), poldegree(B('T)), #sections('T)]  \\ [8, 12, 17]
 P = points()[1];
 Q = from_database(P);                    \\ [original T, original x, original y]
 Q[1]                                     \\ the original T for this point

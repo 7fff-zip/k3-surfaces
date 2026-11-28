@@ -1,12 +1,12 @@
 \\ ICARM Elliptic Curve Rank Leaderboard #6782, rank >= 32 (NSF DMS 2425401).
-\\ From the repository root, run gp -q -s 64M curves/6782.gp
+\\ From the repository root, run gp -q curves/6782.gp
 
 read_repo(path) = iferr(read(path), err, read(Str("../", path)), errname(err) == "e_FILE");
+surface_stem = "1152/QT/1152.17-u4-v4";
 read_repo("curves/neighbors/1152.gp");
 
 curve_id = 6782;
 rank_lower_bound = 32;
-coefficient_point = [4, 4];
 neighbor_steps = 3;
 t_value = 431951/282772;  \\ Parameter of the final fibration.
 

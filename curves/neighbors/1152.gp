@@ -1,7 +1,8 @@
 \\ Birational maps from the repository's X1152 at (4,4) to the record fibrations.
 \\ Each step passes through a quartic W^2 = F(t,s), where s is the new base.
 read_repo("1152/QCT/1152.curve.gp");
-read_repo("1152/QCT/1152.surface.gp");
+read_repo(Str(surface_stem, ".surface.gp"));
+read_repo(Str(surface_stem, ".sections.gp"));
 read_repo("curves/neighbors/1152-data.gp");
 
 \\ The reduced source uses z as base. These give the repository T and scale.
@@ -72,8 +73,8 @@ build_step(index, source, target) = {
 };
 
 build_chain(depth, c) = {
-  if(c != [4,4] || parameter_relation(c[1],c[2]) || (depth != 1 && depth != 3), error("unknown X1152 route"));
-  my(t = 'T, a = surface(original_t(t),c[1],c[2]), unit = original_scale(t));
+  if(c != coefficient_point || c != [4,4] || parameter_relation(c[1],c[2]) || (depth != 1 && depth != 3), error("unknown X1152 route"));
+  my(t = 'T, a = surface(original_t(t)), unit = original_scale(t));
   my(source = ellchangecurve(ellinit(a),[unit,0,0,0])[1..5]);
   my(targets = [short_model(published_4239(t)),short_model(published_3900(t),6),short_model(published_6782(t))]);
   my(chain = vector(depth));
@@ -104,7 +105,7 @@ to_database(p) = {
 };
 
 check() = {
-  my(db = curve(), p = points(), c = coefficient_point, a = surface('T,c[1],c[2]), q);
+  my(db = curve(), p = points(), c = coefficient_point, a = surface('T), q);
   if(ellchangecurve(fiber(),change)[1..5] != db[1..5],error("database model mismatch"));
   for(i=1,#p,
     if(!ellisoncurve(db,p[i]),error("invalid database point ",i));

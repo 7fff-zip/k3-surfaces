@@ -1,3 +1,7 @@
+\\ Ordered [x(T,u,v), y(T,u,v)] on y^2 = x^3 + A*x + B over Q(C)(T).
+\\ The height pairing at (4,4) has rank 17 and determinant 1152.
+independent_section_count = 17;
+
 sections(T = 'T, u = 'u, v = 'v) =
 {
   [

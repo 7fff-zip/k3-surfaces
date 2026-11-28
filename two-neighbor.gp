@@ -1,14 +1,15 @@
-\\ A degree-two change of fibration on y^2 = x^3 + a*x^2 + b*x.
+\\ Complete the square in the source equation and take lines through -P.
 \\ A model supplies [section weights, offset, slope, t0, q, u].
 \\ The new zero section is (t0,q) on w^2=f(t,T), and u scales the
 \\ resulting Weierstrass coordinates. Give t higher GP priority than T.
 neighbor_pencil(t, T, source, marked, params) = {
   my([weights,offset,slope,t0,q,u] = params);
-  my(a = source[2] + source[1]^2/4, b = source[4], E = ellinit([0,a,0,b,0]));
+  my([a1,a2,a3,a4,a6] = source, a = a2+a1^2/4, b = a4+a1*a3/2);
+  my(E = ellinit([0,a,0,b,a6+a3^2/4]));
   my(P = [0]);
   for(i = 1, #weights, if(weights[i],
     my([x,y] = marked[i]);
-    P = elladd(E,P,ellmul(E,[x,y+source[1]*x/2],weights[i]))));
+    P = elladd(E,P,ellmul(E,[x,y+(a1*x+a3)/2],weights[i]))));
   my(den = denominator(P[1]), k);
   if(!issquare(den/pollead(den),&k), error("pencil denominator"));
   k /= pollead(k);
@@ -22,12 +23,12 @@ neighbor_pencil(t, T, source, marked, params) = {
 neighbor_to_original(w, pencil, source) = {
   my([f,k,z,P] = pencil, a = source[2] + source[1]^2/4);
   my(x = (k*w + z^2 - P[1] - a)/2);
-  [x, z*(x-P[1]) - P[2] - source[1]*x/2]
+  [x, z*(x-P[1]) - P[2] - (source[1]*x+source[3])/2]
 };
 
 neighbor_from_original(point, T, pencil, source, slope) = {
   my([f,k,z,P] = pencil, a = source[2] + source[1]^2/4);
-  my([x,y] = point, line = (y + source[1]*x/2 + P[2])/(x-P[1]));
+  my([x,y] = point, line = (y + (source[1]*x+source[3])/2 + P[2])/(x-P[1]));
   [(line-subst(z,T,0))/(slope*k), (2*x + P[1] + a - line^2)/k]
 };
 

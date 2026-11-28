@@ -181,6 +181,9 @@ run_audit() = {
   check_model("552/QT/552",[[127,137]]);
   check_neighbor_model("552/QT/552","552/QT/552.14",552,14,[0,26],[127,137]);
   check_model("588/QT/588",[[107,109]]);
+  check_neighbor_model("588/QT/588","588/QT/588.13",588,13,[0,4,1/5],[107,109]);
+  check_neighbor_model("588/QT/588.13","588/QT/588.14",588,14,[0,-14],[107,109]);
+  check_neighbor_model("588/QT/588.13","588/QT/588.15",588,15,[0],[107,109]);
   for(i = 1, 3,
     my(model = ["808","808.9-sections-model-01","808.9-sections-model-02"][i]);
     check_model(Str("808/QT/",model),[[163,191]]));

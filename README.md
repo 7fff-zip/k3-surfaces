@@ -14,6 +14,9 @@ For a fixed surface over Q(T), start GP in the directory listed below and run it
 | 552 | — | `552/QT/` | `read("552.gp")` | 10 |
 | 552 | — | `552/QT/` | `read("552.14.gp")` | 14 |
 | 588 | — | `588/QT/` | `read("588.gp")` | 10 |
+| 588 | — | `588/QT/` | `read("588.13.gp")` | 13 |
+| 588 | — | `588/QT/` | `read("588.14.gp")` | 14 |
+| 588 | — | `588/QT/` | `read("588.15.gp")` | 15 |
 | 808 | — | `808/QT/` | `read("808.gp")` | 10 |
 | 808 | — | `808/QT/` | `read("808.9-sections-model-01.gp")` | 52 |
 | 808 | — | `808/QT/` | `read("808.9-sections-model-02.gp")` | 54 |
@@ -48,7 +51,8 @@ The comparison uses rational Mordell–Weil rank and allows the elliptic fibrati
 | X440, rank-13 fibration | 13 | 13 | Maximality among all fibrations is undetermined here. |
 | X552, original fibration | 9 | 14 | No. [Rank-14 equation](552/QT/552.14.surface.gp) |
 | X552, rank-14 fibration | 14 | 14 | Maximality among all fibrations is undetermined here. |
-| X588 | 9 | 14 | No |
+| X588, original / rank-13 / rank-14 fibrations | 9 / 13 / 14 | 15 | No. [Rank-15 equation](588/QT/588.15.surface.gp) |
+| X588, rank-15 fibration | 15 | 15 | Maximality among all fibrations is undetermined here. |
 | X808, all three equations | 9 | 15 on each | No |
 | Rank-17 entries on X1008, X1020, X1032, X1092 and X1152, including X1152 #4239 and #3900 | 17 | 17 | Yes. Their Picard number is 19, so every fibration has rank at most $19-2=17$. |
 | X1152 at $(4,4)$, fibration #6782 | 16 | 17 | No. The original fibration on the same surface has rank 17. |
@@ -80,6 +84,9 @@ The default X27 model is the only catalogue entry whose saved sections fall shor
 | Original X440, X552, X588 and the three rank-9 X808 models | 9 | 9 | 9 |
 | X440 rank-13 fibration | 13 | 13 | 13 |
 | X552 rank-14 fibration | 14 | 14 | 14 |
+| X588 rank-13 fibration | 13 | 13 | 13 |
+| X588 rank-14 fibration | 14 | 14 | 14 |
+| X588 rank-15 fibration | 15 | 15 | 15 |
 | X1008 fixed | 17 | 17 | 17 |
 | X1020 family and its three saved points with $u\ne-18$ | 17 | 17 | 17 |
 | X1020 at $(-18,0)$ | 11 | 11 | 11 |
@@ -130,6 +137,11 @@ Each equation has the form $y^2+(a_1x+a_3)y=x(x+n)(x+h)$. Load its GP file from 
 | Surface | Equation and sections | $I_2$ fibers | $I_1$ fibers | Height determinant |
 | --- | --- | --- | ---: | ---: |
 | X552 | [Equation](552/QT/552.14.surface.gp) · [Basis](552/QT/552.14.sections.gp) · [Pencil](552/QT/552.14.pencil.gp) | $0,26,\infty$ | 18 | $69$ |
+| X588, rank 13 | [Equation](588/QT/588.13.surface.gp) · [Basis](588/QT/588.13.sections.gp) · [Pencil](588/QT/588.13.pencil.gp) | $0,4,1/5,\infty$ | 16 | $147/4$ |
+| X588, rank 14 | [Equation](588/QT/588.14.surface.gp) · [Basis](588/QT/588.14.sections.gp) · [Pencil](588/QT/588.14.pencil.gp) | $0,-14,\infty$ | 18 | $147/2$ |
+| X588, rank 15 | [Equation](588/QT/588.15.surface.gp) · [Basis](588/QT/588.15.sections.gp) · [Pencil](588/QT/588.15.pencil.gp) | $0,\infty$ | 20 | $147$ |
+
+On X588, the first change of fibration goes from the original model to rank 13. Two different pencils on that rank-13 model give ranks 14 and 15. Each pencil file uses the ordering of sections on its immediate source.
 
 For each row, the $R$ fibers of type $I_2$ account for all reducible fibers. Shioda–Tate gives rank $19-2-R$. The local height corrections total at most $R/2<4$, so torsion is trivial. Multiplying the displayed height determinant by $2^R$ recovers the full NS discriminant, proving that the rational sections have index one.
 

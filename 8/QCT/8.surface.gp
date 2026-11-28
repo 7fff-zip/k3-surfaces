@@ -4,11 +4,50 @@ compact_surface(t, v) = {
   [1+w, -t, -w*t, 0, 0]
 };
 
-\\ Return the short equation in the original catalogue coordinates T,u.
-surface(T='T, u='u) = {
-  my(a = compact_surface(T/216, 54*u));
-  my(b2 = a[1]^2 + 4*a[2], b4 = a[1]*a[3], b6 = a[3]^2);
-  [0, 0, 0, -27*(b2^2-24*b4), 54*(b2^3-36*b2*b4+216*b6)]
+\\ y^2 = x^3 + A*x + B over Q(C)(T). Coefficients are in descending T-degree.
+
+surface(T = 'T, u = 'u) = [0, 0, 0, A(T, u), B(T, u)];
+
+A(T = 'T, u = 'u) = {
+  my(c = A_coefficients(u));
+  sum(k = 0, 8, c[9-k]*T^k)
+};
+
+B(T = 'T, u = 'u) = {
+  my(c = B_coefficients(u));
+  sum(k = 0, 12, c[13-k]*T^k)
+};
+
+A_coefficients(u = 'u) = {
+  [
+    -1/20639121408*u^4,
+    0,
+    -1/5971968*u^3,
+    -1/373248*u^2,
+    -1/4608*u^2,
+    -1/864*u,
+    -1/8*u - 1/108,
+    1,
+    -27
+  ]
+};
+
+B_coefficients(u = 'u) = {
+  [
+    1/7703510787293184*u^6,
+    0,
+    1/1486016741376*u^5,
+    1/92876046336*u^4,
+    5/3439853568*u^4,
+    5/214990848*u^3,
+    5/2985984*u^3 + 5/26873856*u^2,
+    1/82944*u^2,
+    5/4608*u^2 - 1/15552*u,
+    -1/288*u - 1/2916,
+    3/8*u + 1/18,
+    -3,
+    54
+  ]
 };
 
 \\ Count the resolved K3 over F_p or F_(p^2) in compact coordinates.

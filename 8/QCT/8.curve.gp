@@ -1,3 +1,4 @@
+parameter_coordinates = ["u"];
 \\ C is the rational line with coordinate u. Each row gives [u, T, change].
 \\ The exact inputs are the marked x,y coordinates, tangent slope, and a2.
 specialization(x, y, slope, a2) = {

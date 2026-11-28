@@ -5,6 +5,7 @@ curve_id = 7631;
 rank_lower_bound = 13;
 marked_point_index = 1;
 surface_label = "8/QCT";
+surface_stem = Str(surface_label, "/8");
 
 \\ Inputs to surface(T,u) in 8.surface.gp. The coefficient curve has one coordinate u.
 {coefficient_point = [
@@ -27,9 +28,9 @@ change = [scale, 0, 0, 0];
 record_fiber = [coefficient_point[1], t_value, change];
 
 read_repo(path) = iferr(read(path), err, read(Str("../", path)), errname(err) == "e_FILE");
-read_repo("8/QCT/8.curve.gp");
-read_repo("8/QCT/8.surface.gp");
-read_repo("8/QCT/8.sections.gp");
+read_repo(Str(surface_stem, ".curve.gp"));
+read_repo(Str(surface_stem, ".surface.gp"));
+read_repo(Str(surface_stem, ".sections.gp"));
 
 fiber(t = t_value, c = coefficient_point) = ellinit(surface(t, c[1]));
 to_database(Q) = ellchangepoint(Q, change);

@@ -4,6 +4,7 @@
 curve_id = 273;
 rank_lower_bound = 30;
 surface_label = "1020/QCT";
+surface_stem = Str(surface_label, "/1020");
 coefficient_point = [2, -19];  \\ [u, v] on the coefficient curve C.
 t_value = 587609/377717;
 
@@ -17,8 +18,9 @@ second_t_value = -6421189/587609;
 second_repository_t(s) = (425*s + 34)/(11*s - 22);
 
 read_repo(path) = iferr(read(path), err, read(Str("../", path)), errname(err) == "e_FILE");
-read_repo("1020/QCT/1020.curve.gp");
-read_repo("1020/QCT/1020.surface.gp");
+read_repo(Str(surface_stem, ".curve.gp"));
+read_repo(Str(surface_stem, ".surface.gp"));
+read_repo(Str(surface_stem, ".sections.gp"));
 
 fiber(t = t_value, c = coefficient_point) = ellinit(surface(t, c[1], c[2]));
 curve() = {
@@ -87,6 +89,9 @@ check_specialization(c, t, transform) = {
   my(e = fiber(t, c), db = curve(), p = points(), q);
   if(parameter_relation(c[1], c[2]) != 0,
     error("point is off the coefficient curve"));
+  my(saved = sections(t, c[1], c[2]));
+  for(i = 1, #saved,
+    if(!ellisoncurve(e, saved[i]), error("invalid specialized parent section ", i)));
   if(ellchangecurve(e, transform)[1..5] != db[1..5],
     error("fiber does not transform to the database equation"));
   for(i = 1, #p,
